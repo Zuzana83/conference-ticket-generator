@@ -7,12 +7,13 @@ const avatarImage = document.getElementById("previewImg");
 const uploadBtnEl = document.getElementById("uploadBtn");
 const formRowImageEl = document.querySelector(".form-row-image");
 const removeBtnEl = document.getElementById("removeAvatarImg");
-const changeAvatarImg = document.getElementById("changeAvatarImg");
+const changeAvatarImgEl = document.getElementById("changeAvatarImg");
 const infoWrapperEl = document.querySelector(".image-restriction-wrapper");
 const fullNameInputEl = document.getElementById("fullName");
 const emailInputEl = document.getElementById("userEmail");
 const githubNameInputEl = document.getElementById("githubName");
 const srErrorAnnouncementEl = document.getElementById("sr-err-announcement");
+const srStatusAnnouncementEl = document.getElementById("sr-status-announcement");
 const emptyStateWrapperEl = document.querySelector(".empty-state-wrapper");
 const MAX_BYTES = 500 * 1024;
 const fileUploadErrMsgEl = document.getElementById("fileUploadErr");
@@ -80,6 +81,17 @@ const prevents = (e) => e.preventDefault();
 // Random ticket number generator
 function generateRandomTicketNumber() {
     console.log("random ticket number....");
+}
+
+function handleAvatarFile() {
+  const avatarResult = validateAvatar(avatarInputEl.files[0]);
+
+    if (avatarResult.isValid) {
+        setDropzoneLoaded(avatarInputEl.files[0]);
+    } else {
+        setDropzoneError(avatarResult.msg);
+        avatarInputEl.value = ""; 
+    }
 }
 
 function setDropzoneEmpty() {
@@ -151,26 +163,33 @@ function renderAllErrors(formErrors, avatarCheckResult) {
     srErrorAnnouncementEl.textContent = `${srSummary.length} ${srSummary.length === 1 ? "error" : "errors"}. ${srSummary.join("; ")}`;
 }
 
-avatarInputEl.addEventListener("change", function() {
-    const avatarResult = validateAvatar(avatarInputEl.files[0]);
+avatarInputEl.addEventListener("change", handleAvatarFile);
 
-    avatarResult.isValid ? setDropzoneLoaded(avatarInputEl.files[0]) : setDropzoneError(avatarResult.msg);
-});
-
-formRowImageEl.addEventListener("click", function() {
+uploadBtnEl.addEventListener("click", function() {
+    console.log("upload click handler ran");
     avatarInputEl.click();
+     console.log("after .click() call");
 });
 
 formRowImageEl.addEventListener("drop", function(e) { 
     avatarInputEl.files = e.dataTransfer.files;
-    const avatarResult = validateAvatar(avatarInputEl.files[0]);
+    handleAvatarFile();
+});
 
-    avatarResult.isValid ? setDropzoneLoaded(avatarInputEl.files[0]) : setDropzoneError(avatarResult.msg);
-   
-})
+removeBtnEl.addEventListener("click", function() {
+    avatarInputEl.value = "";
+    setDropzoneEmpty();
+    srStatusAnnouncementEl.textContent = "Avatar image removed.";
+    uploadBtnEl.focus();
+});
+
+changeAvatarImgEl.addEventListener("click", function() {
+    avatarInputEl.click();
+});
 
 ticketFormEl.addEventListener("submit", function(e) {
     e.preventDefault();
+    console.log("files at submit:", avatarInputEl.files.length);
     
     const isAvatarImgValid = validateAvatar(avatarInputEl.files[0]);
     const isFullNameValid = validateFormInput(fullNameInputEl);
