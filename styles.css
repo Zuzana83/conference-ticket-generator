@@ -417,5 +417,5 @@ label {
 }
 
 .active {
-    border: 1px solid var(--orange-300);
+    border: 1px solid var(--orange-500);
 }
