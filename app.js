@@ -1,6 +1,6 @@
-const ticketGeneratorSection = document.querySelector(".ticket-generator");
+const ticketFormSectionEl = document.querySelector(".ticket-generator");
+const ticketSectionEl = document.querySelector(".generated-ticket");
 const ticketFormEl = document.getElementById("ticketGeneratorForm");
-const ticketEl = document.querySelector(".generated-ticket");
 const avatarInputEl = document.getElementById("fileUpload");
 const avatarPreviewEl = document.querySelector(".preview-avatar-img-wrapper");
 const avatarImage = document.getElementById("previewImg");
@@ -9,14 +9,23 @@ const formRowImageEl = document.querySelector(".form-row-image");
 const removeBtnEl = document.getElementById("removeAvatarImg");
 const changeAvatarImgEl = document.getElementById("changeAvatarImg");
 const infoWrapperEl = document.querySelector(".image-restriction-wrapper");
+const fileUploadErrMsgEl = document.getElementById("fileUploadErr");
 const fullNameInputEl = document.getElementById("fullName");
 const emailInputEl = document.getElementById("userEmail");
 const githubNameInputEl = document.getElementById("githubName");
 const srErrorAnnouncementEl = document.getElementById("sr-err-announcement");
 const srStatusAnnouncementEl = document.getElementById("sr-status-announcement");
 const emptyStateWrapperEl = document.querySelector(".empty-state-wrapper");
+// TICKETS DOM ELEMENTS
+const sectionTitleEl = document.querySelector(".generated-ticket .section-title");
+const usernameSpanEl = document.getElementById("userName");
+const userEmailEl = document.getElementById("userEmailAddress");
+const ticketAvatarImgEl = document.getElementById("ticketAvatar");
+const usernameOnTicketEl = document.getElementById("usernameTicket");
+const githubUsernameEl = document.getElementById("ticketGithubName");
+const ticketNumEl = document.getElementById("ticketNumber");
+
 const MAX_BYTES = 500 * 1024;
-const fileUploadErrMsgEl = document.getElementById("fileUploadErr");
 const errMsgEls = {
     fullName: document.getElementById("fullNameErr"),
     userEmail: document.getElementById("userEmailErr"),
@@ -34,6 +43,8 @@ const MSG = {
     avatarSize: "File too large. Please upload a photo under 500KB.", 
     avatarType: "Image not supported. Must be jpg, png or jpeg.",
 }
+
+let avatarDataUrl = "";
 
 function showError(el, errorMessage) {
     el.classList.add("error");
@@ -80,7 +91,11 @@ const prevents = (e) => e.preventDefault();
 
 // Random ticket number generator
 function generateRandomTicketNumber() {
-    console.log("random ticket number....");
+    let ticketNum = "0";
+    for(let i = 0; i < 4; i++) {
+        ticketNum += Math.floor(Math.random() * 10);
+    }
+    return ticketNum;
 }
 
 function handleAvatarFile() {
@@ -99,6 +114,7 @@ function setDropzoneEmpty() {
     avatarPreviewEl.classList.remove("show")
     emptyStateWrapperEl.classList.remove("hide");
     infoWrapperEl.classList.remove("hide");
+    avatarDataUrl = "";
     clearAvatarError();
 }
 
@@ -106,6 +122,7 @@ function setDropzoneLoaded(file) {
     const reader = new FileReader();
     reader.onload = () => {
         avatarImage.src = reader.result;
+        avatarDataUrl = reader.result;
     }
     reader.readAsDataURL(file);
     avatarPreviewEl.classList.add("show")
@@ -163,12 +180,27 @@ function renderAllErrors(formErrors, avatarCheckResult) {
     srErrorAnnouncementEl.textContent = `${srSummary.length} ${srSummary.length === 1 ? "error" : "errors"}. ${srSummary.join("; ")}`;
 }
 
+function generateTicket(userData) {
+    const {fullname, email, githubName, avatarImg} = userData;
+    //hide form section, display ticket section
+    ticketFormSectionEl.classList.add("hide");
+    ticketSectionEl.classList.add("show");
+    // fill the data from the from
+    usernameSpanEl.textContent = fullname;
+    userEmailEl.textContent = email;
+    ticketAvatarImgEl.src = avatarImg;
+    usernameOnTicketEl.textContent = fullname;
+    githubUsernameEl.textContent = githubName;
+    ticketNumEl.textContent = "#" + generateRandomTicketNumber();
+    sectionTitleEl.focus();
+    // announce to screen readers the ticket has been generated
+    srStatusAnnouncementEl.textContent = `Congrats, ${fullname}. We've emailed your ticket to ${email} and will send updates in the run up to the event.`
+}
+
 avatarInputEl.addEventListener("change", handleAvatarFile);
 
 uploadBtnEl.addEventListener("click", function() {
-    console.log("upload click handler ran");
     avatarInputEl.click();
-     console.log("after .click() call");
 });
 
 formRowImageEl.addEventListener("drop", function(e) { 
@@ -189,7 +221,6 @@ changeAvatarImgEl.addEventListener("click", function() {
 
 ticketFormEl.addEventListener("submit", function(e) {
     e.preventDefault();
-    console.log("files at submit:", avatarInputEl.files.length);
     
     const isAvatarImgValid = validateAvatar(avatarInputEl.files[0]);
     const isFullNameValid = validateFormInput(fullNameInputEl);
@@ -206,8 +237,14 @@ ticketFormEl.addEventListener("submit", function(e) {
     if (!isGithubNameValid) formErrors.push({ input: githubNameInputEl, msg: MSG.githubEmpty });
 
     if (allChecksPassed) {
+        const userFormData = {
+            fullname: fullNameInputEl.value.trim(),
+            email: emailInputEl.value.trim(),
+            githubName: githubNameInputEl.value.trim(),
+            avatarImg: avatarDataUrl,
+        }
         // Generated conference ticket
-        // generateTicket();            
+        generateTicket(userFormData);            
     } else { 
         // Display errors and correct messages
         renderAllErrors(formErrors, isAvatarImgValid);

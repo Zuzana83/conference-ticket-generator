@@ -84,14 +84,12 @@
           </div>
           <button type="submit" class="submit-btn" id="submitBtn">Generate My Ticket</button>
         </form>
-        <p class="sr-only" role="alert" id="sr-err-announcement"></p>
-        <p class="sr-only" role="status" id="sr-status-announcement" ></p>
       </div>
   </section>
   <!-- Generated tickets starts -->
   <section class="generated-ticket">
     <div class="content">
-      <h2 class="section-title">Congrats, <span id="userName" class="gradient-text">Jonathan Kristof</span>! Your ticket is ready.</h2>
+      <h2 class="section-title" tabindex="-1">Congrats, <span id="userName" class="gradient-text">Jonathan Kristof</span>! Your ticket is ready.</h2>
       <p class="lead-text result-lead-text">We've emailed your ticket to <span id="userEmailAddress">email@address.con</span> and will send updates in the run up to the event.</p> 
       <!-- TICKET -->
       <article class="ticket">
@@ -104,10 +102,10 @@
             <div class="ticket-footer">
                 <img src="./assets/images/image-avatar.jpg" class="avatar-img" id="ticketAvatar" alt="avatar" />
                 <div class="footer-content">
-                    <p class="username-ticket" id="username">Jonathan Kristof</p>
+                    <p class="username-ticket" id="usernameTicket">Jonathan Kristof</p>
                     <div class="github-info">
                       <img src="./assets/images/icon-github.svg" alt="github icon" class="github-icon">
-                      <p class="github-username" id="ticketGithub">@jonatan kristof</p>
+                      <p class="github-username" id="ticketGithubName">@jonatan kristof</p>
                     </div>
                 </div>
             </div>
@@ -119,6 +117,8 @@
     </div>
   </section>
   <!-- Generated tickets ends -->
+  <p class="sr-only" role="alert" id="sr-err-announcement"></p>
+  <p class="sr-only" role="status" id="sr-status-announcement"></p>
 </main>
 <footer class="attribution">
   Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
