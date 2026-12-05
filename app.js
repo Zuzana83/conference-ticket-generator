@@ -190,7 +190,7 @@ function generateTicket(userData) {
     userEmailEl.textContent = email;
     ticketAvatarImgEl.src = avatarImg;
     usernameOnTicketEl.textContent = fullname;
-    githubUsernameEl.textContent = githubName;
+    githubUsernameEl.textContent = "@" + githubName;
     ticketNumEl.textContent = "#" + generateRandomTicketNumber();
     sectionTitleEl.focus();
     // announce to screen readers the ticket has been generated
