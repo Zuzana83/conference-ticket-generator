@@ -24,6 +24,7 @@
 html {
     font-size: 62.5%;
     font-family: var(--ff-primary);
+    overflow-x: clip;
 }
 
 body {
@@ -528,6 +529,4 @@ label {
     body {
         background-image: url("./assets/images/background-desktop.png");
     }
-
- 
 }
