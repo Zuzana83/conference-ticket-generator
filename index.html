@@ -55,7 +55,7 @@
               </div>
               <div class="input-err-wrapper">
                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" focusable="false" aria-hidden="true"><path stroke="#e16151" stroke-linecap="round" stroke-linejoin="round" d="M2 8a6 6 0 1 0 12 0A6 6 0 0 0 2 8Z"/><path fill="#e16151" d="M8.004 10.462V7.596ZM8 5.57v-.042Z"/><path stroke="#e16151" stroke-linecap="round" stroke-linejoin="round" d="M8.004 10.462V7.596M8 5.569v-.042"/></svg>
-                <small class="err-msg" id="fileUploadErr">File too large. Please upload a photo under 500KB</small>
+                <small class="err-msg" id="fileUploadErr"></small>
               </div>    
           </div>
           <div class="form-row">
@@ -63,7 +63,7 @@
             <input type="text" id="fullName" name="fullName" class="form-input" aria-describedby="fullNameErr">
             <div class="input-err-wrapper">
                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" focusable="false" aria-hidden="true"><path stroke="#e16151" stroke-linecap="round" stroke-linejoin="round" d="M2 8a6 6 0 1 0 12 0A6 6 0 0 0 2 8Z"/><path fill="#e16151" d="M8.004 10.462V7.596ZM8 5.57v-.042Z"/><path stroke="#e16151" stroke-linecap="round" stroke-linejoin="round" d="M8.004 10.462V7.596M8 5.569v-.042"/></svg>
-              <small class="err-msg" id="fullNameErr">Cannot be empty!</small>
+              <small class="err-msg" id="fullNameErr"></small>
             </div>
           </div>
           <div class="form-row">
@@ -71,7 +71,7 @@
             <input type="email" id="userEmail" name="userEmail" class="form-input" placeholder="example@email.com" aria-describedby="userEmailErr">
             <div class="input-err-wrapper">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" focusable="false" aria-hidden="true"><path stroke="#e16151" stroke-linecap="round" stroke-linejoin="round" d="M2 8a6 6 0 1 0 12 0A6 6 0 0 0 2 8Z"/><path fill="#e16151" d="M8.004 10.462V7.596ZM8 5.57v-.042Z"/><path stroke="#e16151" stroke-linecap="round" stroke-linejoin="round" d="M8.004 10.462V7.596M8 5.569v-.042"/></svg>
-              <small class="err-msg" id="userEmailErr">Please enter a valid email address.</small>
+              <small class="err-msg" id="userEmailErr"></small>
             </div>
           </div>
           <div class="form-row">
@@ -79,7 +79,7 @@
             <input type="text" id="githubName" name="githubName" class="form-input" placeholder="@yourusername" aria-describedby="githubNameErr">
             <div class="input-err-wrapper">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" focusable="false" aria-hidden="true"><path stroke="#e16151" stroke-linecap="round" stroke-linejoin="round" d="M2 8a6 6 0 1 0 12 0A6 6 0 0 0 2 8Z"/><path fill="#e16151" d="M8.004 10.462V7.596ZM8 5.57v-.042Z"/><path stroke="#e16151" stroke-linecap="round" stroke-linejoin="round" d="M8.004 10.462V7.596M8 5.569v-.042"/></svg>
-              <small class="err-msg" id="githubNameErr">Cannot be empty!</small>
+              <small class="err-msg" id="githubNameErr"></small>
             </div>
           </div>
           <button type="submit" class="submit-btn" id="submitBtn">Generate My Ticket</button>
@@ -89,8 +89,8 @@
   <!-- Generated tickets starts -->
   <section class="generated-ticket">
     <div class="content">
-      <h2 class="section-title" tabindex="-1">Congrats, <span id="userName" class="gradient-text">Jonathan Kristof</span>! Your ticket is ready.</h2>
-      <p class="lead-text result-lead-text">We've emailed your ticket to <span id="userEmailAddress" class="email-clr">email@address.con</span> and will send updates in the run up to the event.</p> 
+      <h2 class="section-title" tabindex="-1">Congrats, <span id="userName" class="gradient-text"></span>! Your ticket is ready.</h2>
+      <p class="lead-text result-lead-text">We've emailed your ticket to <span id="userEmailAddress" class="email-clr"></span> and will send updates in the run up to the event.</p> 
       <!-- TICKET -->
       <article class="ticket">
         <div class="info-wrapper">
@@ -102,16 +102,16 @@
             <div class="ticket-footer">
                 <img src="./assets/images/image-avatar.jpg" class="avatar-img" id="ticketAvatar" alt="avatar" />
                 <div class="footer-content">
-                    <p class="username-ticket" id="usernameTicket">Jonathan Kristof</p>
+                    <p class="username-ticket" id="usernameTicket"></p>
                     <div class="github-info">
                       <img src="./assets/images/icon-github.svg" alt="github icon" class="github-icon">
-                      <p class="github-username" id="ticketGithubName">@jonatan kristof</p>
+                      <p class="github-username" id="ticketGithubName"></p>
                     </div>
                 </div>
             </div>
         </div>
         <div class="ticket-number-wrapper">
-            <p class="ticket-num" id="ticketNumber">#01609</p>
+            <p class="ticket-num" id="ticketNumber"></p>
         </div>
       </article>
     </div>
@@ -122,7 +122,7 @@
 </main>
 <footer class="attribution">
   Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
-  Coded by <a href="#">z83studio</a>.
+  Coded by <a href="#https://github.com/Zuzana83/conference-ticket-generator" target="_blank" rel="noopener noreferrer">z83studio</a>.
 </footer>
 <script src="./app.js"></script>
 </body>
